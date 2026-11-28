@@ -1,39 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import * as sass from 'sass';
 import CleanCSS from 'clean-css';
 import uglify from 'uglify-js';
 import { optimize } from 'svgo';
 import { load } from 'cheerio';
 
+process.chdir(fileURLToPath(new URL('..', import.meta.url)));
+
 const require = createRequire(import.meta.url);
 const pkg = require('../package.json');
 
-const svgoConfig = {
-  plugins: [
-    {
-      name: 'preset-default',
-      params: {
-        overrides: {
-          removePrefixedAttributes: {
-            type: 'perItem',
-            fn: (item) => {
-              item.eachAttr((attr) => {
-                if (attr.prefix && attr.local) {
-                  item.removeAttr(attr.name);
-                }
-              });
-            }
-          },
-          removeAttrs: {
-            attrs: '(xmlns)'
-          }
-        }
-      }
-    }
-  ]
-};
+const svgoConfig = { plugins: ['preset-default'] };
 
 const presentationAttributes = new Set([
   'style', 'alignment-baseline', 'baseline-shift', 'clip', 'clip-path',
@@ -71,6 +51,12 @@ function walkFiles(dir, baseDir = dir) {
 function copyFile(from, to) {
   fs.mkdirSync(path.dirname(to), { recursive: true });
   fs.copyFileSync(from, to);
+}
+
+function optimizeSvg(file) {
+  const result = optimize(fs.readFileSync(file, 'utf8'), svgoConfig);
+  if (result.error) throw new Error(`${file}: ${result.error}`);
+  return result.data;
 }
 
 function listFiles(dir, extension) {
@@ -135,7 +121,7 @@ function icons() {
   const namespaces = {};
 
   for (const name of listFiles('src/icons', '.svg')) {
-    const { data } = optimize(fs.readFileSync(path.join('src/icons', name), 'utf8'), svgoConfig);
+    const data = optimizeSvg(path.join('src/icons', name));
     fs.writeFileSync(path.join('dist/icons', name), data);
 
     const $svg = load(data, { xmlMode: true })('svg');
@@ -201,7 +187,7 @@ function svgs() {
     if (entry.isDir) {
       fs.mkdirSync(dest, { recursive: true });
     } else if (entry.rel.endsWith('.svg')) {
-      const { data } = optimize(fs.readFileSync(entry.full, 'utf8'), svgoConfig);
+      const data = optimizeSvg(entry.full);
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       fs.writeFileSync(dest, data);
     }
@@ -223,10 +209,15 @@ function compress() {
   fs.mkdirSync('dist/js', { recursive: true });
   for (const name of listFiles('src/js', '.js')) {
     const raw = fs.readFileSync(path.join('src/js', name), 'utf8');
-    const result = uglify.minify({ [name]: raw }, { mangle: false, output: {} });
+    const result = uglify.minify({ [name]: raw }, { mangle: false });
     if (result.error) throw result.error;
     fs.writeFileSync(path.join('dist/js', name), result.code);
   }
+}
+
+if (process.argv.length > 2) {
+  console.error(`Unknown arguments: ${process.argv.slice(2).join(' ')}. Usage: yarn build (no tasks; dev server was removed).`);
+  process.exit(1);
 }
 
 clean();

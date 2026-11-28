@@ -37,28 +37,18 @@ Have a bug or feature request? Please [open a new issue](https://github.com/Bann
 
 # Compiling CSS
 
-JHA Design uses [Gulp](http://gulpjs.com/) to build the framework. It does handy things like compile our Sass to CSS, compress images and run tests. To use it, install the required dependencies as directed and then run some Gulp commands.
-
 ## Installation
 
-First you'll need [NPM](http://nodejs.org/download/) and [node.js](http://nodejs.org/download/)
+First you'll need [Node.js](https://nodejs.org/) and [Yarn](https://classic.yarnpkg.com/).
 
-Once you have NPM and node.js, `cd` to this directory and type the following commands:
+Once you have Node.js and Yarn, `cd` to this directory and run:
 
 ```
-npm install
-gulp
+yarn install
+yarn build
 ```
 
-`npm install` will download all of the developer dependencies needed for building this project. `gulp` will build the project.
-
-## Available Gulp commands
-
-`gulp dev` will build the project and start a web server to view the example page at [localhost:7777](http://localhost:7777).
-
-`gulp profile` will use Stylestats to report on the generated stylesheet's size, number of selectors and other valuable metrics.
-
-`gulp test` will start a web server and run PhantomCSS to take screenshots of components on the page to test for regressions.
+`yarn install` downloads the developer dependencies needed for building this project. `yarn build` compiles Sass, minifies JS and SVGs, generates the icon sprite, and copies assets into `dist/`.
 
 
 ## Contributing
