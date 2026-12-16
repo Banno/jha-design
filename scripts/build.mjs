@@ -216,7 +216,7 @@ function compress() {
 }
 
 if (process.argv.length > 2) {
-  console.error(`Unknown arguments: ${process.argv.slice(2).join(' ')}. Usage: yarn build (no tasks; dev server was removed).`);
+  console.error(`Unknown arguments: ${process.argv.slice(2).join(' ')}. Usage: pnpm build (no tasks; dev server was removed).`);
   process.exit(1);
 }
 

@@ -39,16 +39,16 @@ Have a bug or feature request? Please [open a new issue](https://github.com/Bann
 
 ## Installation
 
-First you'll need [Node.js](https://nodejs.org/) and [Yarn](https://classic.yarnpkg.com/).
+First you'll need [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/) (via Corepack).
 
-Once you have Node.js and Yarn, `cd` to this directory and run:
+Once you have Node.js and pnpm, `cd` to this directory and run:
 
 ```
-yarn install
-yarn build
+pnpm install
+pnpm build
 ```
 
-`yarn install` downloads the developer dependencies needed for building this project. `yarn build` compiles Sass, minifies JS and SVGs, generates the icon sprite, and copies assets into `dist/`.
+`pnpm install` downloads the developer dependencies needed for building this project. `pnpm build` compiles Sass, minifies JS and SVGs, generates the icon sprite, and copies assets into `dist/`.
 
 
 ## Contributing
