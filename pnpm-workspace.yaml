@@ -1,0 +1,14 @@
+overrides:
+  braces: '^3.0.3'
+
+allowBuilds:
+  # Optional file watcher for sass --watch; not used by the build script.
+  '@parcel/watcher': false
+
+# Wait 5 days (7200 minutes) before resolving newly published public packages;
+# exclude internal scopes so fresh internal publishes install immediately.
+minimumReleaseAge: 7200
+minimumReleaseAgeExclude:
+  - '@banno/*'
+  - '@jack-henry/*'
+  - '@jkhy/*'
