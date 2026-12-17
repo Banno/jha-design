@@ -1,5 +1,6 @@
 overrides:
   braces: '^3.0.3'
+  css-what: '^8.1.0'
 
 allowBuilds:
   # Optional file watcher for sass --watch; not used by the build script.
