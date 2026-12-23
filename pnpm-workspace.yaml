@@ -1,3 +1,7 @@
+# domutils is intentionally not overridden. The only patched release (4.x) drops
+# isTag, which css-select@5 and cheerio-select@2 (via cheerio@1.2.0) still call,
+# so the build fails. It is a dev-only dependency that parses this repo's own
+# SVGs at build time. Revisit when cheerio ships on domutils@^4.
 overrides:
   braces: '^3.0.3'
   css-what: '^8.1.0'
