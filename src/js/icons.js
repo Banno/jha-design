@@ -1,8 +1,6 @@
 (function (window, document) {
   'use strict';
 
-  var version = 26;
-
   var scripts = document.getElementsByTagName('script');
   var iconFile;
   if (scripts) {
@@ -19,7 +17,6 @@
       return true;
     }
 
-    var isLocalStorage = 'localStorage' in window && window['localStorage'] !== null;
     var request;
     var data;
     var insertSvg = function () {
@@ -34,14 +31,6 @@
       }
     }
 
-    if (isLocalStorage && localStorage.getItem('svgIconVersion') == version) {
-      data = localStorage.getItem('svgIconData');
-      if (data) {
-        insert();
-        return true;
-      }
-    }
-
     try {
       request = new XMLHttpRequest();
       request.open('GET', iconFile, true);
@@ -49,10 +38,6 @@
         if (request.status >= 200 && request.status < 400) {
           data = request.responseText;
           insert();
-          if (isLocalStorage) {
-            localStorage.setItem('svgIconData', data);
-            localStorage.setItem('svgIconVersion', version);
-          }
         }
       }
       request.send();

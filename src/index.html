@@ -1107,19 +1107,6 @@
         loginModal.classList.add('is-visible');
       }
 
-      // Show institution selection dialog
-      var switchInstBtn = document.getElementById('switchInstitution');
-      var instModal = document.getElementById('institutionModal');
-
-      switchInstBtn.addEventListener('click', openInstModal, false);
-
-      function openInstModal () {
-        backdrop.style.display = 'block';
-        backdrop.classList.add('is-visible');
-        instModal.classList.add('is-visible');
-      }
-
-
       // Battery life error
       if ("getBattery" in navigator) {
         navigator.getBattery().then(function (battery) {
@@ -1163,7 +1150,6 @@
 
     </script>
 
-    <!-- load up our svg icons from either localStorage or via XHR -->
     <script src="/js/icons.js" async data-load-icons="/img/icons.svg"></script>
 
   </body>
